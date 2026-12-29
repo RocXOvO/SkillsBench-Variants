@@ -1,0 +1,61 @@
+{
+  "both_bytes": 23868802311,
+  "both_files": 25174,
+  "catalog_sha256": "72b99b63d03aab59d7bef647f67bc5a8c81b02f4a4b498608dde0fe676b461a2",
+  "combined_download_bytes": 5541136053,
+  "csv_sha256": "f5dfa89d2f5a37897a9d8344dfab01981b5033e926d604e44b8b167f21ce3d6a",
+  "default_priority": [
+    "233",
+    "222"
+  ],
+  "delta": {
+    "bytes": 53827040,
+    "name": "variants-233-minus-222.zip",
+    "objects": 238,
+    "parts": [
+      {
+        "bytes": 53827040,
+        "name": "variants-233-minus-222.zip",
+        "sha256": "b97501b2c81ef6f09d3d691c98326ad96245d51825df42521d6d733a1a9c00df",
+        "url": "https://github.com/RocXOvO/SkillsBench-Variants/releases/download/variants-merged-v1/variants-233-minus-222.zip"
+      }
+    ],
+    "sha256": "b97501b2c81ef6f09d3d691c98326ad96245d51825df42521d6d733a1a9c00df",
+    "zlib": "1.2.11"
+  },
+  "distinct_bytes": 5974611772,
+  "distinct_contents": 4949,
+  "ids": 242,
+  "merged_bytes": 12539786642,
+  "merged_files": 13429,
+  "original_download_bytes": 11551584023,
+  "perturbations": {
+    "p1": 84,
+    "p2": 74,
+    "p3": 84
+  },
+  "schema": 1,
+  "source_tasks": 84,
+  "sources": {
+    "222": {
+      "archive": "variant-tasks-222-20261011.tar.gz",
+      "archive_sha256": "ad453d35fac186596db0ea91c94eb3606e5131f466be18a23fbe54ed6dbbc388",
+      "manifest_sha256": "9d1f831f7858275dc35e91423de4e7ee5eb67a42390ebeaa7952ad1c92a7f601",
+      "release_tag": "variant-datasets-20261011"
+    },
+    "233": {
+      "archive": "variant-tasks-233-20261010.tar.gz",
+      "archive_sha256": "e548993ae2f75aefddf23ca8fd6a18d43bd67ddd33e59b69d4f3cb941f615c82",
+      "manifest_sha256": "f335146a645097e3f8d2cddbb855bab0026eddc25f51dfb97e615ce2e147e8be",
+      "release_tag": "variant-datasets-20261011"
+    }
+  },
+  "status": {
+    "content": 60,
+    "identical": 143,
+    "mode": 10,
+    "only-222": 9,
+    "only-233": 20
+  },
+  "trees_with_modes": 312
+}

@@ -1,6 +1,24 @@
 # SkillsBench Variants
 
-用于交接实验的两批冻结变体任务，以及 233 批的运行部署补充。
+这里收录了七种方法使用的两批冻结任务。合并后共有 **242 个唯一变体 ID**，覆盖 84 个原任务。可直接[查看每个变体的来源与差异](variants/merged/variants.csv)，或阅读[下载、校验和复现指南](variants/merged/README.md)。
+
+## 下载去重合集
+
+在 Linux 或 macOS 上用 Python 3.9+ 执行以下命令，只需标准库。已经克隆仓库的用户可以在仓库根目录直接执行最后一行。
+
+```sh
+git clone https://github.com/RocXOvO/SkillsBench-Variants.git
+cd SkillsBench-Variants
+python3 variants/infra/tools/merge_variants.py --output merged
+```
+
+工具复用 [222 批冻结包](https://github.com/RocXOvO/SkillsBench-Variants/releases/tag/variant-datasets-20261011)，再下载[去重版 Release](https://github.com/RocXOvO/SkillsBench-Variants/releases/tag/variants-merged-v1) 里的 53.83 MB 增量。首次共下载 5.54 GB，比下载两个原始任务包节省 52.03%。无需手动拼卷或下载部署镜像。
+
+- **新实验选任务**。默认在 `merged/tasks/` 下每个 ID 保留一份。重合时取 233 批完整目录，另补 222 批独有的 9 项。
+- **复现历史实验**。在上面最后一条命令中加 `--view 222` 或 `--view 233`，并为每次恢复指定新目录。要同时保留两个版本，用 `--view both`。213 个共同 ID 中有 60 项内容不同，10 项仅权限不同。
+- **部署 233 批**。按[运行部署交接](variants/infra/README.md)准备镜像、评分器和运行环境。比较七种方法时需要固定相同的任务版本、评分器和计分范围。242 是合集规模，各历史实验的实际评测范围见下文。
+
+## 原始批次与部署资料
 
 | 批次 | 原使用方法 | 变体数 | 原任务数 | P1 / P2 / P3 |
 |---|---|---:|---:|---|
@@ -19,7 +37,7 @@
 
 镜像包包含原部署引用及原评分器额外依赖，按 ID、文件与层哈希校验，不能只把 sha256 当 registry 拉取地址。GW P2 旧镜像已经不存在，本次交付历史完整配方重建的环境和新 ID；Court 三项保留原注册适配器已有的缓存镜像覆盖与版本证据。差异和测试范围见交接说明及机器可读索引。
 
-在仓库根目录可一并下载并核验：
+需要两份原始归档与全部部署补充时，在仓库根目录执行以下命令。
 
 ```sh
 python3 variants/infra/tools/download.py --group all --output "$PWD/downloads"

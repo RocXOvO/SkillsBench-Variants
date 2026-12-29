@@ -58,7 +58,9 @@ workspace/prepared.json          # 本次还原回执
 
 ## 下载和还原
 
-在仓库根目录执行，Python 工具只用标准库：
+只取任务可用[去重合集](../merged/README.md)。若已通过 `--view 233 --output batch233` 恢复任务，可将下文的 `--group all` 换成 `--group infra`，跳过两条 `variant-tasks-*` 解压命令，并将 `--tasks` 改为 `batch233/tasks`。部署依然使用原始 233 批清单。
+
+下载两批原始归档与部署补充时，在仓库根目录执行以下命令。Python 工具只用标准库。
 
 ```sh
 python3 variants/infra/tools/download.py --group all --output "$PWD/downloads"
